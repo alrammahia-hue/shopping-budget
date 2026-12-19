@@ -1,0 +1,662 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f8f6a" />
+  <meta name="description" content="برنامج التسوق الشهري بالميزانية والقائمة المنزلية" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="تسوق شهري" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>مخطط التسوق الشهري</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-bg">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div class="brand-text">
+          <strong>تسوق شهري</strong>
+          <span>لوحة التحكم</span>
+        </div>
+      </div>
+
+      <nav class="side-nav">
+        <span class="nav-label">القائمة الرئيسية</span>
+        <a href="#overview" class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span class="nav-text">نظرة عامة</span>
+        </a>
+        <a href="#add-item" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+          <span class="nav-text">إضافة مادة</span>
+        </a>
+        <a href="#templates" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+          <span class="nav-text">قوالب جاهزة</span>
+        </a>
+        <a href="#catalog" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span class="nav-text">الكتالوج</span>
+        </a>
+        <a href="#shopping-list" class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>
+          <span class="nav-text">قائمة المشتريات</span>
+          <span class="nav-badge" id="sideItemsBadge">0</span>
+        </a>
+
+        <span class="nav-label">أدوات</span>
+        <button type="button" class="nav-item" id="sideSnapshotsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+          <span class="nav-text">النسخ المحفوظة</span>
+        </button>
+        <button type="button" class="nav-item" id="sideLimitsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg>
+          <span class="nav-text">سقوف التصنيفات</span>
+        </button>
+        <button type="button" class="nav-item" id="sideExportBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+          <span class="nav-text">تصدير البيانات</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-status"><span class="status-dot"></span><span class="nav-text">حفظ تلقائي محلي</span></div>
+        <small>الإصدار 1.0</small>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <div class="topbar-title">
+          <span class="topbar-kicker">لوحة التحكم</span>
+          <h2>مخطط التسوق الشهري</h2>
+        </div>
+        <div class="topbar-actions">
+          <span class="today-date" id="todayDate"></span>
+          <button class="icon-btn top-icon" id="topLockBtn" type="button" title="قفل البرنامج" aria-label="قفل البرنامج">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="app">
+        <header class="hero">
+          <div class="hero-badge">ميزانية الشهر</div>
+          <h1>نظرة عامة على تسوقك</h1>
+          <p class="hero-sub">رتّب مشترياتك الأساسية والثانوية وابقَ ضمن ميزانيتك بسهولة.</p>
+        </header>
+
+    <section class="summary" id="overview">
+      <div class="card budget-card">
+        <div class="budget-top">
+          <div class="budget-headline">
+            <span class="label">الميزانية الكلية</span>
+            <div class="budget-amount">
+              <span id="budgetValue">500,000</span>
+              <small>د.ع</small>
+            </div>
+            <span class="budget-caption">المصروف من أصل الميزانية المخصصة</span>
+          </div>
+          <div class="budget-side">
+            <div class="budget-donut" id="budgetDonut">
+              <div class="donut-hole">
+                <strong id="donutPercent">0%</strong>
+                <span>مستخدم</span>
+              </div>
+            </div>
+          </div>
+          <div class="budget-top-actions">
+            <div class="currency-toggle" id="currencyToggle">
+              <button type="button" class="currency-btn active" data-currency="IQD">د.ع</button>
+              <button type="button" class="currency-btn" data-currency="USD">$</button>
+            </div>
+            <button class="btn-ghost" id="editBudgetBtn" type="button" title="تعديل الميزانية">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+              <span>تعديل</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="usd-rate-row" id="usdRateRow">
+          <label for="usdRate">سعر الصرف (1 دولار = د.ع)</label>
+          <input id="usdRate" type="number" min="1" step="100" value="1500" />
+          <span class="usd-hint">يُستخدم فقط للعرض بالدولار.</span>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>المصروف: <strong id="spentValue">0</strong> د.ع</span>
+            <span id="percentValue">0%</span>
+          </div>
+          <div class="progress-bar" aria-label="نسبة الصرف">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">المتبقي</span>
+            <span class="stat-value remaining" id="remainingValue">500,000 د.ع</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">عدد المواد</span>
+            <span class="stat-value" id="itemsCount">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">تم شراؤه</span>
+            <span class="stat-value" id="purchasedValue">0 د.ع</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">الحالة</span>
+            <span class="stat-value status-ok" id="statusValue">ضمن الميزانية</span>
+          </div>
+        </div>
+
+        <div class="category-limits" id="categoryLimitsBox">
+          <div class="category-limits-head">
+            <h3>سقوف التصنيفات</h3>
+            <button type="button" class="btn-ghost btn-ghost-sm" id="editLimitsBtn">تعديل السقوف</button>
+          </div>
+          <div class="category-limits-grid" id="categoryLimitsGrid">
+            <!-- rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <div class="card add-card" id="add-item">
+        <div class="card-title-row">
+          <span class="section-kicker">إدخال سريع</span>
+          <h2>إضافة مادة</h2>
+          <p class="card-hint">أضف ما تحتاجه مع تحديد الأولوية والسعر.</p>
+        </div>
+
+        <form id="itemForm" class="item-form" autocomplete="off">
+          <div class="field">
+            <label for="itemName">اسم المادة</label>
+            <input id="itemName" type="text" placeholder="مثال: رز، زيت، منظفات..." required maxlength="60" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="itemPrice">السعر (د.ع / الوحدة)</label>
+              <input id="itemPrice" type="number" min="1" step="1" placeholder="مثال: 25000" required />
+            </div>
+            <div class="field">
+              <label for="itemQty">الكمية</label>
+              <input id="itemQty" type="number" min="1" step="1" value="1" required />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="itemUnit">الوحدة</label>
+              <select id="itemUnit">
+                <option value="كيلو">كيلو</option>
+                <option value="لتر">لتر</option>
+                <option value="قطعة">قطعة</option>
+                <option value="علبة">علبة</option>
+                <option value="باكيت">باكيت</option>
+                <option value="قنينة">قنينة</option>
+                <option value="كيس">كيس</option>
+                <option value="رول">رول</option>
+                <option value="طبق">طبق</option>
+                <option value="ربطة">ربطة</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="itemCategory">التصنيف</label>
+              <select id="itemCategory">
+                <option value="food">غذائية</option>
+                <option value="cleaning">تنظيف</option>
+                <option value="kitchen">أدوات مطبخ</option>
+                <option value="other" selected>منزلية أخرى</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>الأولوية</label>
+            <div class="priority-group" id="priorityGroup">
+              <label class="priority-option">
+                <input type="radio" name="priority" value="primary" checked />
+                <span class="priority-pill primary">
+                  <span class="dot"></span>
+                  أساسية
+                </span>
+              </label>
+              <label class="priority-option">
+                <input type="radio" name="priority" value="secondary" />
+                <span class="priority-pill secondary">
+                  <span class="dot"></span>
+                  ثانوية
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <p class="form-note" id="formNote">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+            <span>لن تتم إضافة المادة إذا تجاوز سعرها المبلغ المتبقي.</span>
+          </p>
+
+          <button type="submit" class="btn-primary" id="addBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span>أضف إلى القائمة</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="templates-section" id="templates">
+      <div class="card templates-card">
+        <div class="templates-head">
+          <div>
+            <h2>قوالب جاهزة</h2>
+            <p class="card-hint">سلة جاهزة تُضاف بضغطة واحدة، ثم يمكنك تعديل الكميات أو الحذف.</p>
+          </div>
+        </div>
+        <div class="templates-grid" id="templatesGrid">
+          <button type="button" class="template-card" data-template="basic">
+            <span class="template-icon">🧺</span>
+            <span class="template-name">سلة أساسية</span>
+            <span class="template-desc">رز، زيت، سكر، طحين، شاي</span>
+            <span class="template-add">إضافة</span>
+          </button>
+          <button type="button" class="template-card" data-template="protein">
+            <span class="template-icon">🥩</span>
+            <span class="template-name">بروتين الأسبوع</span>
+            <span class="template-desc">لحم، دجاج، بيض، حليب</span>
+            <span class="template-add">إضافة</span>
+          </button>
+          <button type="button" class="template-card" data-template="cleaning">
+            <span class="template-icon">🧽</span>
+            <span class="template-name">تنظيف المنزل</span>
+            <span class="template-desc">جلي، غسيل، صابون، مناديل</span>
+            <span class="template-add">إضافة</span>
+          </button>
+          <button type="button" class="template-card" data-template="kitchen">
+            <span class="template-icon">🍽️</span>
+            <span class="template-name">احتياجات المطبخ</span>
+            <span class="template-desc">ألمنيوم، نايلون، أكواب، ثقاب</span>
+            <span class="template-add">إضافة</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="card catalog-card">
+        <div class="catalog-header">
+          <div>
+            <h2>قائمة الاحتياجات المنزلية</h2>
+            <p class="card-hint">اختر من القائمة الجاهزة وأضف المادة مباشرة إلى مشترياتك. الأسعار تقديرية ويمكنك تعديل سعر أي مادة وحفظه.</p>
+          </div>
+          <div class="catalog-header-actions">
+            <div class="catalog-search">
+              <label class="sr-only" for="catalogSearch">بحث في القائمة</label>
+              <div class="search-wrap">
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="catalogSearch" type="text" placeholder="ابحث عن مادة..." />
+              </div>
+            </div>
+            <button type="button" class="btn-ghost btn-ghost-sm" id="resetPricesBtn" title="إرجاع كل أسعار الكتالوج للوضع الافتراضي">إرجاع الأسعار الافتراضية</button>
+          </div>
+        </div>
+
+        <div class="catalog-tabs" id="catalogTabs">
+          <button type="button" class="tab active" data-cat="all">الكل</button>
+          <button type="button" class="tab" data-cat="food">غذائية</button>
+          <button type="button" class="tab" data-cat="cleaning">تنظيف</button>
+          <button type="button" class="tab" data-cat="kitchen">أدوات مطبخ</button>
+          <button type="button" class="tab" data-cat="other">منزلية أخرى</button>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid">
+          <!-- catalog items rendered by JS -->
+        </div>
+        <div class="catalog-empty" id="catalogEmpty">لا توجد مواد مطابقة للبحث.</div>
+
+        <div class="custom-catalog">
+          <div class="custom-catalog-head">
+            <h3>إضافة مادة مخصصة إلى الكتالوج</h3>
+            <p class="card-hint">أضف مادة جديدة تبقى محفوظة في قائمتك الجاهزة.</p>
+          </div>
+          <form id="customCatalogForm" class="custom-catalog-form">
+            <div class="field">
+              <label for="customName">اسم المادة</label>
+              <input id="customName" type="text" placeholder="مثال: ماء شرب" maxlength="60" required />
+            </div>
+            <div class="field">
+              <label for="customPrice">السعر (د.ع)</label>
+              <input id="customPrice" type="number" min="1" step="50" placeholder="1000" required />
+            </div>
+            <div class="field">
+              <label for="customUnit">الوحدة</label>
+              <input id="customUnit" type="text" placeholder="قطعة / كيلو / علبة" maxlength="20" value="قطعة" required />
+            </div>
+            <div class="field">
+              <label for="customCategory">التصنيف</label>
+              <select id="customCategory">
+                <option value="food">غذائية</option>
+                <option value="cleaning">تنظيف</option>
+                <option value="kitchen">أدوات مطبخ</option>
+                <option value="other" selected>منزلية أخرى</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="customPriority">الأولوية الافتراضية</label>
+              <select id="customPriority">
+                <option value="primary" selected>أساسية</option>
+                <option value="secondary">ثانوية</option>
+              </select>
+            </div>
+            <div class="field custom-catalog-submit">
+              <label class="sr-only" for="customSubmit">إضافة</label>
+              <button type="submit" class="btn-primary" id="customSubmit">حفظ في الكتالوج</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="list-controls card" id="list-controls">
+      <div class="list-controls-inner">
+        <div>
+          <h3 class="controls-title">عرض القائمة</h3>
+          <p class="card-hint">يمكنك تصفية المواد حسب حالة الشراء.</p>
+        </div>
+        <div class="filters" id="listFilters">
+          <button type="button" class="tab active" data-filter="all">الكل</button>
+          <button type="button" class="tab" data-filter="pending">غير المشتراة</button>
+          <button type="button" class="tab" data-filter="purchased">تم شراؤها</button>
+        </div>
+        <div class="field sort-field">
+          <label class="sr-only" for="sortSelect">ترتيب القائمة</label>
+          <select id="sortSelect">
+            <option value="default">الترتيب الافتراضي</option>
+            <option value="price-desc">السعر: الأعلى أولاً</option>
+            <option value="price-asc">السعر: الأدنى أولاً</option>
+            <option value="name">الاسم (أبجدي)</option>
+            <option value="purchased">حالة الشراء</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="lists" id="shopping-list">
+      <div class="card list-card">
+        <div class="list-header">
+          <div class="list-title">
+            <span class="list-icon primary-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <div>
+              <h3>المواد الأساسية</h3>
+              <p class="list-sub">الاحتياجات الضرورية أولاً</p>
+            </div>
+          </div>
+          <div class="list-total">
+            <span id="primaryTotal">0</span> د.ع
+          </div>
+        </div>
+        <ul class="items" id="primaryList">
+          <!-- items -->
+        </ul>
+        <div class="empty" id="primaryEmpty">
+          <div class="empty-icon">🧺</div>
+          <p>لا توجد مواد أساسية بعد.</p>
+        </div>
+      </div>
+
+      <div class="card list-card">
+        <div class="list-header">
+          <div class="list-title">
+            <span class="list-icon secondary-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.9 6.2 20l1.1-6.5L2.6 8.8l6.5-.9L12 2z"/></svg>
+            </span>
+            <div>
+              <h3>المواد الثانوية</h3>
+              <p class="list-sub">الكماليات وما يمكن تأجيله</p>
+            </div>
+          </div>
+          <div class="list-total secondary-total">
+            <span id="secondaryTotal">0</span> د.ع
+          </div>
+        </div>
+        <ul class="items" id="secondaryList">
+          <!-- items -->
+        </ul>
+        <div class="empty" id="secondaryEmpty">
+          <div class="empty-icon">✨</div>
+          <p>لا توجد مواد ثانوية بعد.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>يتم حفظ قائمتك تلقائياً على هذا الجهاز. يمكنك أيضاً تصدير نسخة احتياطية.</span>
+      </div>
+      <div class="footer-actions">
+        <button class="btn-ghost" id="whatsappBtn" type="button" title="مشاركة القائمة عبر واتساب">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M8.5 9.5c0 3 2.5 5.5 5.5 5.5l1.3-2-2.2-1-1 1c-1.2-.6-2-1.4-2.6-2.6l1-1-1-2.2-2 1.3z"/></svg>
+          <span>واتساب</span>
+        </button>
+        <button class="btn-ghost" id="shareBtn" type="button" title="نسخ/مشاركة القائمة">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+          <span>مشاركة/نسخ</span>
+        </button>
+        <button class="btn-ghost" id="installBtn" type="button" title="تثبيت البرنامج على الجهاز" style="display:none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>تثبيت التطبيق</span>
+        </button>
+        <button class="btn-ghost" id="lockBtn" type="button" title="قفل البرنامج بكلمة سر">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          <span>قفل</span>
+        </button>
+        <button class="btn-ghost" id="snapshotBtn" type="button" title="حفظ نسخة شهرية">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8"/><path d="M7 3v5h8"/></svg>
+          <span>حفظ نسخة شهرية</span>
+        </button>
+        <button class="btn-ghost" id="snapshotsListBtn" type="button" title="عرض النسخ المحفوظة">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>النسخ المحفوظة</span>
+        </button>
+        <button class="btn-ghost" id="exportBtn" type="button" title="تصدير البيانات كملف JSON">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+          <span>تصدير JSON</span>
+        </button>
+        <button class="btn-ghost" id="importBtn" type="button" title="استيراد بيانات من ملف JSON">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>
+          <span>استيراد JSON</span>
+        </button>
+        <button class="btn-ghost" id="printBtn" type="button" title="طباعة القائمة">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+          <span>طباعة / PDF</span>
+        </button>
+        <button class="btn-danger-ghost" id="clearAllBtn" type="button">مسح كل القائمة</button>
+        <input type="file" id="importFileInput" accept="application/json,.json" class="sr-only" />
+      </div>
+    </footer>
+      </div>
+    </div>
+  </div>
+
+  <!-- Budget modal -->
+  <div class="modal-overlay" id="budgetModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="budgetModalTitle">
+      <div class="modal-header">
+        <h3 id="budgetModalTitle">تعديل الميزانية</h3>
+        <button class="icon-btn" id="closeBudgetModal" type="button" aria-label="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc">حدد المبلغ المخصص للتسوق الشهري (بالدينار العراقي).</p>
+      <div class="field">
+        <label for="budgetInput">المبلغ (د.ع)</label>
+        <input id="budgetInput" type="number" min="1000" step="500" />
+      </div>
+      <p class="modal-warning" id="budgetWarning"></p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="cancelBudgetBtn" type="button">إلغاء</button>
+        <button class="btn-primary" id="saveBudgetBtn" type="button">حفظ الميزانية</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lock modal -->
+  <div class="modal-overlay" id="lockModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="lockModalTitle">
+      <div class="modal-header">
+        <h3 id="lockModalTitle">قفل البرنامج</h3>
+        <button class="icon-btn" id="closeLockModal" type="button" aria-label="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc" id="lockModalDesc">أدخل كلمة السر لقفل البرنامج.</p>
+      <div class="field">
+        <label for="lockPassInput">كلمة السر</label>
+        <input id="lockPassInput" type="password" inputmode="numeric" maxlength="12" placeholder="كلمة السر" />
+      </div>
+      <div class="field" id="lockConfirmField" style="display:none">
+        <label for="lockConfirmInput">تأكيد كلمة السر</label>
+        <input id="lockConfirmInput" type="password" inputmode="numeric" maxlength="12" placeholder="أعد كلمة السر" />
+      </div>
+      <p class="modal-warning" id="lockWarning"></p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="cancelLockBtn" type="button">إلغاء</button>
+        <button class="btn-primary" id="okLockBtn" type="button">قفل</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unlock overlay -->
+  <div class="unlock-overlay" id="unlockOverlay">
+    <div class="unlock-box">
+      <div class="unlock-icon">🔒</div>
+      <h2>البرنامج مقفل</h2>
+      <p>أدخل كلمة السر للوصول إلى بياناتك.</p>
+      <div class="field">
+        <label class="sr-only" for="unlockPassInput">كلمة السر</label>
+        <input id="unlockPassInput" type="password" inputmode="numeric" placeholder="كلمة السر" />
+      </div>
+      <p class="modal-warning" id="unlockWarning"></p>
+      <button class="btn-primary" id="unlockBtn" type="button">فتح</button>
+    </div>
+  </div>
+
+  <!-- Category limits modal -->
+  <div class="modal-overlay" id="limitsModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="limitsModalTitle">
+      <div class="modal-header">
+        <h3 id="limitsModalTitle">سقوف التصنيفات</h3>
+        <button class="icon-btn" id="closeLimitsModal" type="button" aria-label="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc">حدد سقفاً لكل تصنيف (0 يعني بلا سقف). لا يمكن إضافة مادة إذا كان سعرها سيجاوز سقف تصنيفها.</p>
+      <div class="limits-form">
+        <div class="field">
+          <label for="limitFood">غذائية (د.ع)</label>
+          <input id="limitFood" type="number" min="0" step="1000" />
+        </div>
+        <div class="field">
+          <label for="limitCleaning">تنظيف (د.ع)</label>
+          <input id="limitCleaning" type="number" min="0" step="1000" />
+        </div>
+        <div class="field">
+          <label for="limitKitchen">أدوات مطبخ (د.ع)</label>
+          <input id="limitKitchen" type="number" min="0" step="1000" />
+        </div>
+        <div class="field">
+          <label for="limitOther">منزلية أخرى (د.ع)</label>
+          <input id="limitOther" type="number" min="0" step="1000" />
+        </div>
+      </div>
+      <p class="modal-warning" id="limitsWarning"></p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="cancelLimitsBtn" type="button">إلغاء</button>
+        <button class="btn-primary" id="saveLimitsBtn" type="button">حفظ السقوف</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Price edit modal -->
+  <div class="modal-overlay" id="priceModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="priceModalTitle">
+      <div class="modal-header">
+        <h3 id="priceModalTitle">تعديل سعر المادة</h3>
+        <button class="icon-btn" id="closePriceModal" type="button" aria-label="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc" id="priceModalDesc">عدّل سعر المادة.</p>
+      <div class="field">
+        <label for="priceInput">السعر الجديد (د.ع)</label>
+        <input id="priceInput" type="number" min="1" step="50" />
+      </div>
+      <p class="modal-warning" id="priceWarning"></p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="cancelPriceBtn" type="button">إلغاء</button>
+        <button class="btn-primary" id="savePriceBtn" type="button">حفظ السعر</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Snapshots modal -->
+  <div class="modal-overlay" id="snapshotsModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="snapshotsTitle">
+      <div class="modal-header">
+        <h3 id="snapshotsTitle">النسخ المحفوظة</h3>
+        <button class="icon-btn" id="closeSnapshotsModal" type="button" aria-label="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc">كل نسخة تحفظ الميزانية والقائمة والأسعار المخصصة في وقت الحفظ.</p>
+      <div class="snapshots-list" id="snapshotsList"></div>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="cancelSnapshotsBtn" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal modal-sm" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <div class="modal-header">
+        <h3 id="confirmTitle">تأكيد</h3>
+        <button class="icon-btn" id="closeConfirmModal" type="button" aria-label="إغلاق">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p class="modal-desc" id="confirmMessage">هل أنت متأكد؟</p>
+      <div class="modal-actions">
+        <button class="btn-ghost" id="cancelConfirmBtn" type="button">إلغاء</button>
+        <button class="btn-danger" id="okConfirmBtn" type="button">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
