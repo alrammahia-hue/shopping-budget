@@ -1,4 +1,4 @@
-﻿/**
+/**
  * مخطط التسوق الشهري
  * - Budget management with a hard cap (default 500,000 IQD)
  * - Primary/secondary items
@@ -69,13 +69,27 @@
     return num.toLocaleString('en-US');
   }
 
-  function formatMoney(iqdAmount) {
+  function formatMoneyParts(iqdAmount) {
     const n = Number(iqdAmount) || 0;
     if (state.currency === 'USD') {
       const usd = n / (state.usdRate || 1500);
-      return '$' + usd.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+      return {
+        value: usd.toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: 2 }),
+        symbol: '$'
+      };
     }
-    return formatNumber(n) + ' د.ع';
+    return {
+      value: formatNumber(n),
+      symbol: 'د.ع'
+    };
+  }
+
+  function formatMoney(iqdAmount) {
+    const parts = formatMoneyParts(iqdAmount);
+    if (state.currency === 'USD') {
+      return parts.symbol + parts.value;
+    }
+    return parts.value + ' ' + parts.symbol;
   }
 
   function clamp(n, min, max) {
@@ -154,7 +168,7 @@
     if (spent + amount > limit) {
       return {
         ok: false,
-        message: 'لا يمكن الإضافة: سقف تصنيف "' + getCategoryLabel(category) + '" (' + formatNumber(limit) + ' د.ع) سيتم تجاوزه. المصروف حالياً ' + formatNumber(spent) + ' د.ع.'
+        message: 'لا يمكن الإضافة: سقف تصنيف "' + getCategoryLabel(category) + '" (' + formatMoney(limit) + ') سيتم تجاوزه. المصروف حالياً ' + formatMoney(spent) + '.'
       };
     }
     return { ok: true };
@@ -422,9 +436,10 @@
     grid.innerHTML = filtered.map((item) => {
       const badgeClass = 'cat-' + item.category;
       const effectivePrice = getCatalogPrice(item);
+      const effectiveParts = formatMoneyParts(effectivePrice);
       const overridden = isCatalogPriceOverridden(item.id);
       const priceMeta = overridden
-        ? '<div class="catalog-unit catalog-unit-custom">سعر معدل (الافتراضي: ' + formatNumber(item.price) + ')</div>'
+        ? '<div class="catalog-unit catalog-unit-custom">سعر معدل (الافتراضي: ' + formatMoney(item.price) + ')</div>'
         : '<div class="catalog-unit">' + escapeHtml(item.unitLabel) + '</div>';
       const customClass = item.custom ? ' is-custom' : '';
       const customDelete = item.custom
@@ -441,10 +456,10 @@
           '</div>' +
           '<div class="catalog-price-row">' +
             '<div>' +
-              '<div class="catalog-price">' + formatNumber(effectivePrice) + ' <small>د.ع / ' + escapeHtml(item.unit) + '</small></div>' +
+              '<div class="catalog-price">' + effectiveParts.value + ' <small>' + effectiveParts.symbol + ' / ' + escapeHtml(item.unit) + '</small></div>' +
               (state.lastPrices && state.lastPrices[item.name] && state.lastPrices[item.name] !== effectivePrice
                 ? '<div class="price-compare ' + (state.lastPrices[item.name] > effectivePrice ? 'down' : 'up') + '">' +
-                    '<span class="arrow">' + (state.lastPrices[item.name] > effectivePrice ? '▼' : '▲') + '</span> آخر سعر: ' + formatNumber(state.lastPrices[item.name]) + ' د.ع' +
+                    '<span class="arrow">' + (state.lastPrices[item.name] > effectivePrice ? '▼' : '▲') + '</span> آخر سعر: ' + formatMoney(state.lastPrices[item.name]) +
                   '</div>'
                 : '') +
             '</div>' +
@@ -488,7 +503,7 @@
       return;
     }
     if (total > remaining) {
-      showToast('لا يمكن إضافة ' + item.name + ' بهذه الكمية. المتبقي ' + formatNumber(remaining) + ' د.ع فقط.', 'error');
+      showToast('لا يمكن إضافة ' + item.name + ' بهذه الكمية. المتبقي ' + formatMoney(remaining) + ' فقط.', 'error');
       return;
     }
 
@@ -663,7 +678,7 @@
         '<div class="snapshot-card" data-snapshot-id="' + escapeHtml(s.id) + '">' +
           '<div class="snapshot-info">' +
             '<div class="snapshot-name">' + escapeHtml(s.name) + '</div>' +
-            '<div class="snapshot-meta">' + escapeHtml(dateText) + ' • ' + formatNumber(spent) + ' د.ع • ' + (s.data.items ? s.data.items.length : 0) + ' مادة</div>' +
+            '<div class="snapshot-meta">' + escapeHtml(dateText) + ' • ' + formatMoney(spent) + ' • ' + (s.data.items ? s.data.items.length : 0) + ' مادة</div>' +
           '</div>' +
           '<div class="snapshot-actions">' +
             '<button type="button" class="btn-mini btn-primary" data-snapshot-load="' + escapeHtml(s.id) + '">استرجاع</button>' +
@@ -882,15 +897,10 @@
     const totals = getTotalsByPriority();
 
     // Summary numbers
-    const symbol = state.currency === 'USD' ? '$' : 'د.ع';
-    const shownBudget = state.currency === 'USD' ? state.budget / (state.usdRate || 1500) : state.budget;
-    budgetValueEl.textContent = state.currency === 'USD'
-      ? Number(shownBudget).toLocaleString('en-US', { maximumFractionDigits: 2 })
-      : formatNumber(state.budget);
-    document.querySelector('.budget-amount small').textContent = symbol;
-    spentValueEl.textContent = state.currency === 'USD'
-      ? (spent / (state.usdRate || 1500)).toLocaleString('en-US', { maximumFractionDigits: 2 })
-      : formatNumber(spent);
+    const budgetParts = formatMoneyParts(state.budget);
+    budgetValueEl.textContent = budgetParts.value;
+    document.querySelector('.budget-amount small').textContent = budgetParts.symbol;
+    spentValueEl.textContent = formatMoney(spent);
     remainingValueEl.textContent = formatMoney(Math.max(0, remaining));
     percentValueEl.textContent = Math.round(percentClamped) + '%';
     itemsCountEl.textContent = String(state.items.length);
@@ -950,11 +960,11 @@
     if (isFull) {
       formNote.classList.add('is-blocked');
       formNote.querySelector('span').textContent =
-        'لقد وصلت إلى الميزانية المحددة (' + formatNumber(state.budget) + ' د.ع). لا يمكن إضافة أي مادة جديدة حتى تحذف مادة من القائمة.';
+        'لقد وصلت إلى الميزانية المحددة (' + formatMoney(state.budget) + '). لا يمكن إضافة أي مادة جديدة حتى تحذف مادة من القائمة.';
     } else {
       formNote.classList.remove('is-blocked');
       formNote.querySelector('span').textContent =
-        'المتبقي المتاح للإضافة: ' + formatNumber(remaining) + ' د.ع. لن تتم إضافة المادة إذا تجاوز سعرها المبلغ المتبقي.';
+        'المتبقي المتاح للإضافة: ' + formatMoney(remaining) + '. لن تتم إضافة المادة إذا تجاوز سعرها المبلغ المتبقي.';
     }
   }
 
@@ -973,11 +983,11 @@
       const spent = getCategorySpent(c.key);
       const pct = limit > 0 ? clamp((spent / limit) * 100, 0, 100) : 0;
       const over = limit > 0 && spent >= limit;
-      const limitText = limit > 0 ? 'السقف: ' + formatNumber(limit) + ' د.ع' : 'لا يوجد سقف';
+      const limitText = limit > 0 ? 'السقف: ' + formatMoney(limit) : 'لا يوجد سقف';
       return (
         '<div class="limit-card' + (over ? ' is-over' : '') + '">' +
           '<span class="limit-name">' + escapeHtml(c.label) + '</span>' +
-          '<span class="limit-numbers"><strong>' + formatNumber(spent) + ' د.ع</strong> / ' + escapeHtml(limitText) + '</span>' +
+          '<span class="limit-numbers"><strong>' + formatMoney(spent) + '</strong> / ' + escapeHtml(limitText) + '</span>' +
           '<div class="limit-bar"><span style="width:' + pct + '%"></span></div>' +
         '</div>'
       );
@@ -998,7 +1008,7 @@
     else if (listSort === 'name') items = items.slice().sort((a, b) => a.name.localeCompare(b.name, 'ar'));
     else if (listSort === 'purchased') items = items.slice().sort((a, b) => Number(a.purchased) - Number(b.purchased));
 
-    totalEl.textContent = formatNumber(total);
+    totalEl.textContent = formatMoney(total);
 
     if (items.length === 0) {
       listEl.innerHTML = '';
@@ -1012,8 +1022,9 @@
     emptyEl.classList.remove('show');
     listEl.innerHTML = items.map((item, index) => {
       const totalPrice = itemTotal(item);
+      const totalParts = formatMoneyParts(totalPrice);
       const qtyLabel = 'الكمية: ' + formatNumber(item.qty) + ' ' + escapeHtml(item.unit || 'قطعة');
-      const unitLabel = 'سعر الوحدة: ' + formatNumber(item.price) + ' د.ع';
+      const unitLabel = 'سعر الوحدة: ' + formatMoney(item.price);
       const metaExtra = '<span class="meta-dot" aria-hidden="true"></span><span>' + escapeHtml(unitLabel) + '</span>';
       const purchasedMeta = item.purchased
         ? '<span class="meta-dot" aria-hidden="true"></span><span class="purchased-label">تم الشراء</span>'
@@ -1036,7 +1047,7 @@
             '</div>' +
           '</div>' +
           '<div class="item-side">' +
-            '<span class="item-price">' + formatNumber(totalPrice) + ' <small>د.ع</small></span>' +
+            '<span class="item-price">' + totalParts.value + ' <small>' + totalParts.symbol + '</small></span>' +
             '<button type="button" class="item-delete" data-action="delete" data-id="' + escapeHtml(item.id) + '" aria-label="حذف ' + escapeHtml(item.name) + '" title="حذف">' +
               '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
                 '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>' +
@@ -1087,7 +1098,7 @@
     }
     if (total > remaining) {
       showToast(
-        'لا يمكن الإضافة. تكلفة هذه المادة (' + formatNumber(total) + ' د.ع) أكبر من المبلغ المتبقي (' + formatNumber(remaining) + ' د.ع).',
+        'لا يمكن الإضافة. تكلفة هذه المادة (' + formatMoney(total) + ') أكبر من المبلغ المتبقي (' + formatMoney(remaining) + ').',
         'error'
       );
       return false;
@@ -1452,6 +1463,7 @@
 
         const applyImport = () => {
           state = nextState;
+          updateCurrencyUI();
           saveState();
           render();
           showToast('تم استيراد البيانات بنجاح.', 'success');
@@ -1737,7 +1749,7 @@
       return;
     }
     closeBudgetModalFn();
-    showToast('تم تحديث الميزانية إلى ' + formatNumber(state.budget) + ' د.ع.', 'success');
+    showToast('تم تحديث الميزانية إلى ' + formatMoney(state.budget) + '.', 'success');
   });
   budgetInput.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
